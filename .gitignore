@@ -1,0 +1,35 @@
+# Secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# State & Logs
+indexer.db
+logs/
+poc/*_results.json
+
+# Node / React UI
+ui/node_modules/
+ui/dist/
+ui/.next/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp

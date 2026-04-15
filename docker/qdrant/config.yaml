@@ -1,0 +1,24 @@
+# Qdrant Production Config
+# Optimiert für CPX31 (4 vCPU, 8GB RAM)
+
+storage:
+  # Vektoren auf Disk (spart RAM)
+  on_disk_payload: true
+
+  # HNSW Performance-Tuning
+  hnsw_index:
+    m: 16
+    ef_construct: 100
+    full_scan_threshold: 10000
+
+service:
+  host: "0.0.0.0"
+  http_port: 6333
+  grpc_port: 6334
+  # API Key wird via Env-Var gesetzt (QDRANT__SERVICE__API_KEY)
+
+  # Max Request-Größe (für große Batches)
+  max_request_size_mb: 256
+
+# Logging
+log_level: "WARN"  # Weniger Log-Output in Production
