@@ -1,6 +1,7 @@
 ---
 import { site } from "../content/site";
 const year = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
 ---
 
 <footer class="border-t border-espresso/10 bg-cream">
@@ -26,8 +27,8 @@ const year = new Date().getFullYear();
       <li>
         <a class="hover:text-mocha" href={site.social.linkedin}>LinkedIn</a>
       </li>
-      <li><a class="hover:text-mocha" href="/impressum">Impressum</a></li>
-      <li><a class="hover:text-mocha" href="/datenschutz">Datenschutz</a></li>
+      <li><a class="hover:text-mocha" href={`${base}impressum`}>Impressum</a></li>
+      <li><a class="hover:text-mocha" href={`${base}datenschutz`}>Datenschutz</a></li>
     </ul>
   </div>
   <div class="border-t border-espresso/10 py-4 text-center text-xs text-espresso/50">
