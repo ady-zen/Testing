@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: theme("colors.bg");
+    color: theme("colors.ink");
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply text-meta uppercase tracking-wider text-muted;
+  }
+
+  .card {
+    @apply bg-surface rounded-2xl;
+  }
+
+  .row {
+    @apply flex items-start gap-3 py-3;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full border border-line text-meta;
+  }
+
+  .chip-active {
+    @apply bg-ink text-white border-ink;
+  }
+
+  .chip-accent {
+    @apply bg-accent-soft text-warn border-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-ink text-white rounded-full px-5 py-3 text-body font-medium;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center text-muted px-4 py-3 text-body;
+  }
+
+  .container-mobile {
+    @apply mx-auto max-w-[440px] min-h-screen pb-28;
+  }
+}
