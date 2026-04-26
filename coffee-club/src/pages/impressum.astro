@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Impressum – Coffee Club">
+  <Nav />
+  <main class="section max-w-prose">
+    <p class="eyebrow">Pflichtangabe</p>
+    <h1 class="mt-3 text-4xl md:text-5xl">Impressum</h1>
+
+    <div class="mt-10 space-y-6 text-espresso/80">
+      <p class="rounded-2xl border border-mocha/30 bg-latte/60 p-4 text-sm">
+        <strong>Hinweis:</strong> Dies ist ein Platzhalter. Bitte vor dem
+        Live-Gang durch die echten Pflichtangaben gemäß § 5 DDG / § 18 MStV
+        ersetzen.
+      </p>
+
+      <section>
+        <h2 class="font-serif text-2xl">Anbieter</h2>
+        <p class="mt-2">
+          Vorname Nachname<br />
+          Musterstraße 1<br />
+          12345 Musterstadt<br />
+          Deutschland
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl">Kontakt</h2>
+        <p class="mt-2">
+          E-Mail: hallo@coffeeclub.example<br />
+          Telefon: +49 000 0000000
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl">Verantwortlich i. S. d. § 18 Abs. 2 MStV</h2>
+        <p class="mt-2">Vorname Nachname, Anschrift wie oben.</p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl">Haftung für Inhalte</h2>
+        <p class="mt-2">
+          Die Inhalte dieser Seite werden mit Sorgfalt erstellt. Für die
+          Richtigkeit, Vollständigkeit und Aktualität wird jedoch keine
+          Gewähr übernommen.
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

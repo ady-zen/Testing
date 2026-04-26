@@ -1,0 +1,27 @@
+---
+import { site } from "../content/site";
+---
+
+<header
+  class="sticky top-0 z-30 border-b border-espresso/10 bg-cream/80 backdrop-blur"
+>
+  <nav
+    class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+    aria-label="Hauptnavigation"
+  >
+    <a href="#top" class="font-serif text-lg font-medium text-espresso">
+      {site.name}
+    </a>
+    <ul class="hidden items-center gap-8 text-sm md:flex">
+      <li><a class="hover:text-mocha" href="#ueber">Über</a></li>
+      <li><a class="hover:text-mocha" href="#termine">Termine</a></li>
+      <li><a class="hover:text-mocha" href="#anmeldung">Anmeldung</a></li>
+    </ul>
+    <a
+      class="btn-primary !px-4 !py-2 text-sm"
+      href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(site.mailtoSubject)}`}
+    >
+      Platz sichern
+    </a>
+  </nav>
+</header>

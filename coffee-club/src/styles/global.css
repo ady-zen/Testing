@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-espresso font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+  ::selection {
+    @apply bg-caramel/40 text-espresso;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full
+           bg-caramel px-6 py-3 font-medium text-cream
+           shadow-sm transition hover:bg-mocha
+           focus:outline-none focus-visible:ring-2
+           focus-visible:ring-mocha focus-visible:ring-offset-2
+           focus-visible:ring-offset-cream;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full
+           border border-espresso/20 px-6 py-3 font-medium
+           text-espresso transition hover:border-espresso/60;
+  }
+  .section {
+    @apply mx-auto w-full max-w-5xl px-6 py-24 md:py-32;
+  }
+  .eyebrow {
+    @apply text-sm uppercase tracking-[0.2em] text-mocha;
+  }
+}

@@ -1,0 +1,36 @@
+---
+import { site } from "../content/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-espresso/10 bg-cream">
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between"
+  >
+    <div>
+      <p class="font-serif text-xl text-espresso">{site.name}</p>
+      <p class="mt-1 text-sm text-espresso/60">
+        Gute Gespräche, ein Vormittag, ein voller Espresso.
+      </p>
+    </div>
+
+    <ul class="flex flex-wrap gap-6 text-sm text-espresso/70">
+      <li>
+        <a class="hover:text-mocha" href={`mailto:${site.contactEmail}`}>
+          {site.contactEmail}
+        </a>
+      </li>
+      <li>
+        <a class="hover:text-mocha" href={site.social.instagram}>Instagram</a>
+      </li>
+      <li>
+        <a class="hover:text-mocha" href={site.social.linkedin}>LinkedIn</a>
+      </li>
+      <li><a class="hover:text-mocha" href="/impressum">Impressum</a></li>
+      <li><a class="hover:text-mocha" href="/datenschutz">Datenschutz</a></li>
+    </ul>
+  </div>
+  <div class="border-t border-espresso/10 py-4 text-center text-xs text-espresso/50">
+    © {year} {site.name}. Alle Rechte vorbehalten.
+  </div>
+</footer>

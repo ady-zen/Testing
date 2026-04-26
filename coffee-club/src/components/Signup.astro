@@ -1,0 +1,25 @@
+---
+import { site } from "../content/site";
+
+const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent(site.mailtoSubject)}&body=${site.mailtoBody}`;
+---
+
+<section id="anmeldung" class="section">
+  <div
+    class="rounded-3xl border border-espresso/10 bg-espresso px-8 py-16 text-cream md:px-16 md:py-24"
+  >
+    <p class="eyebrow !text-caramel">Anmeldung</p>
+    <h2 class="mt-3 max-w-2xl text-4xl md:text-5xl">{site.signup.headline}</h2>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-cream/80">
+      {site.signup.text}
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a class="btn-primary" href={mailto}>Mail an {site.contactEmail}</a>
+      <a
+        class="btn-ghost !border-cream/30 !text-cream hover:!border-cream"
+        href="#termine">Erst Termine ansehen</a
+      >
+    </div>
+    <p class="mt-8 text-sm text-cream/60">{site.signup.note}</p>
+  </div>
+</section>
