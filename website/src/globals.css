@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design-Tokens (CI) — zentrale CSS-Variablen.
+   Spiegeln tailwind.config.js. Eine Stelle zum Ändern der CI.
+   ============================================================ */
+:root {
+  --ink: #14161b;
+  --ink-2: #3a3f49;
+  --muted: #797e88;
+  --line: #e2e1db;
+  --line-2: #ceccc3;
+  --paper: #f4f3ee;
+  --paper-2: #eae8e0;
+  --white: #fcfbf8;
+  --accent: #2a4dff;
+  --accent-ink: #1834c4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  /* Sichtbarer Fokus für Tastaturnavigation (A11y). */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--white);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-6 sm:px-8 lg:px-10;
+  }
+
+  /* Mono-Microlabel */
+  .tag {
+    @apply font-mono uppercase text-muted;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    line-height: 1.2;
+  }
+  .tag-accent {
+    color: var(--accent);
+  }
+  /* Auf dunklem Grund */
+  .on-dark .tag {
+    @apply text-white/55;
+  }
+  .on-dark .tag-accent {
+    color: #7d92ff;
+  }
+
+  /* Monumentale, breite Display-Headlines (Archivo Expanded via wdth-Achse) */
+  .display {
+    @apply font-display font-extrabold tracking-display;
+    font-stretch: 125%;
+    line-height: 0.94;
+  }
+  /* Expanded-Breite für Wortmarke / Nav (font-display ohne .display) */
+  .expanded {
+    font-stretch: 125%;
+  }
+
+  /* Scroll-Reveal Grundzustand */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Clip-Reveal: Zeilen aus Maske nach oben */
+.clip-line {
+  display: block;
+  overflow: hidden;
+}
+.clip-line > span {
+  display: block;
+  transform: translateY(105%);
+  animation: clipReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes clipReveal {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Ticker */
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .clip-line > span {
+    transform: none !important;
+    animation: none !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+}
